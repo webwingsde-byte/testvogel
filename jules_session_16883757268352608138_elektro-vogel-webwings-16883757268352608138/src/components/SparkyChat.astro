@@ -1,0 +1,121 @@
+---
+---
+<div id="sparky-trigger">
+    <span class="sparky-icon">🤖</span>
+    <span class="sparky-label">Frag Sparky</span>
+</div>
+
+<div id="sparky-window" class="hidden">
+    <div class="sparky-header">
+        <strong>Sparky</strong>
+        <span class="status">online</span>
+        <button id="close-sparky">×</button>
+    </div>
+    <div class="sparky-messages">
+        <div class="msg bot">Hallo! Ich bin Sparky, Ihr KI-Experte für Elektrofragen. Wie kann ich Ihnen heute helfen?</div>
+    </div>
+    <div class="sparky-input">
+        <input type="text" placeholder="Ihre Frage..." id="sparky-input-field">
+        <button>Send</button>
+    </div>
+</div>
+
+<style>
+    #sparky-trigger {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 1rem 1.5rem;
+        border-radius: 50px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        z-index: 1000;
+        transition: transform 0.3s;
+    }
+    #sparky-trigger:hover { transform: scale(1.05); }
+    .sparky-label { font-weight: 700; font-size: 0.9rem; }
+    
+    #sparky-window {
+        position: fixed;
+        bottom: 6rem;
+        right: 2rem;
+        width: 350px;
+        height: 500px;
+        background: #fff;
+        border: 1px solid var(--border);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .hidden { display: none !important; }
+    
+    .sparky-header {
+        padding: 1.5rem;
+        background: var(--ink);
+        color: var(--paper);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .status { font-size: 0.7rem; background: #00ff00; color: #000; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; font-weight: 800; }
+    
+    .sparky-messages {
+        flex: 1;
+        padding: 1.5rem;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .msg {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        max-width: 80% ;
+    }
+    .bot { background: #f0f0f0; align-self: flex-start; }
+    .user { background: var(--accent); color: #fff; align-self: flex-end; }
+    
+    .sparky-input {
+        padding: 1rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 0.5rem;
+    }
+    .sparky-input input {
+        flex: 1;
+        padding: 0.5rem;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+    .sparky-input button {
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+    const trigger = document.getElementById('sparky-trigger');
+    const window_el = document.getElementById('sparky-window');
+    const close_btn = document.getElementById('close-sparky');
+    const input = document.getElementById('sparky-input-field') as HTMLInputElement;
+
+    trigger?.addEventListener('click', () => {
+        window_el?.classList.toggle('hidden');
+    });
+    close_btn?.addEventListener('click', () => {
+        window_el?.classList.add('hidden');
+    });
+</script>

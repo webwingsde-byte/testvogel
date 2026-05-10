@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Elektro-Notdienst Wiesbaden">
+    <Header />
+    <main class="container">
+        <section class="notdienst-hero">
+            <div class="triage-box">
+                <div class="badge">Notdienst 24/7</div>
+                <h1>Elektrischer <span class="accent">Notfall</span>?</h1>
+                <p>Wir sind in 30-60 Minuten bei Ihnen in Wiesbaden und Umgebung.</p>
+                
+                <div class="triage-steps">
+                    <div class="step">
+                        <h3>1. Gefahr prüfen</h3>
+                        <p>Riecht es brenzlig oder sehen Sie Funken? Hauptschalter aus!</p>
+                    </div>
+                    <div class="step">
+                        <h3>2. Erreichbarkeit</h3>
+                        <p>Außerhalb der Geschäftszeiten erreichen Sie unseren Bereitschaftsdienst.</p>
+                    </div>
+                </div>
+
+                <a href="tel:+496111234567" class="btn btn-primary emergency-btn">📞 JETZT ANRUFEN: 0611 / 123 456 7</a>
+            </div>
+        </section>
+    </main>
+    <Footer />
+</Layout>
+
+<style>
+    .notdienst-hero {
+        padding: 8rem 0;
+        display: flex;
+        justify-content: center;
+    }
+    .triage-box {
+        max-width: 800px;
+        background: #fff;
+        padding: 4rem;
+        border: 2px solid var(--ink);
+        text-align: center;
+    }
+    h1 { font-size: 3.5rem; margin-bottom: 2rem; }
+    .triage-steps {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        text-align: left;
+        margin: 3rem 0;
+    }
+    .step {
+        padding: 1.5rem;
+        background: #fdfdfd;
+        border: 1px solid var(--border);
+    }
+    .emergency-btn {
+        font-size: 1.5rem;
+        padding: 1.5rem 3rem;
+        width: 100%;
+    }
+</style>

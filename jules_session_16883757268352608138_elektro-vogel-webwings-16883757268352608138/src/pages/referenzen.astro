@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const projects = [
+    { title: "Smart Office Complex", location: "Wiesbaden City", year: "2025" },
+    { title: "Residential PV Integration", location: "Biebrich", year: "2025" },
+    { title: "E-Fleet Infrastructure", location: "Mainz-Kastel", year: "2024" }
+];
+---
+
+<Layout title="Referenzen & Projekte">
+    <Header />
+    <main class="container">
+        <section>
+            <header class="section-hdr">
+                <div class="section-num">§ 03 / Referenzen</div>
+                <h2 class="section-ttl">Echte <span class="accent">Arbeit</span>.</h2>
+            </header>
+            <div class="projects-grid">
+                {projects.map(p => (
+                    <div class="project-card">
+                        <div class="p-year">{p.year}</div>
+                        <h3>{p.title}</h3>
+                        <p>{p.location}</p>
+                    </div>
+                ))}
+            </div>
+        </section>
+    </main>
+    <Footer />
+</Layout>
+
+<style>
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+    }
+    .project-card {
+        padding: 3rem;
+        background: #fff;
+        border: 1px solid var(--border);
+    }
+    .p-year {
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+</style>

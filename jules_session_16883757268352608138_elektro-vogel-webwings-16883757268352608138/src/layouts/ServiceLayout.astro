@@ -1,0 +1,95 @@
+---
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+
+const { title, icon, description } = Astro.props;
+---
+
+<Layout title={title}>
+    <SEO type="Service" />
+    <Header />
+    <main>
+        <section class="service-hero">
+            <div class="container">
+                <div class="icon">{icon}</div>
+                <h1>{title}</h1>
+                <p class="lead">{description}</p>
+            </div>
+        </section>
+
+        <section class="service-content">
+            <div class="container">
+                <div class="content-grid">
+                    <div class="main-text">
+                        <h2>Fachgerechte Ausführung in <span class="accent">Wiesbaden</span></h2>
+                        <p>Wir bieten Ihnen umfassende Leistungen im Bereich {title}. Von der Planung bis zur fertigen Installation sind wir Ihr kompetenter Partner.</p>
+                        <slot />
+                    </div>
+                    <div class="sidebar">
+                        <div class="contact-box">
+                            <h3>Fragen zu {title}?</h3>
+                            <p>Rufen Sie uns an oder buchen Sie direkt einen Termin.</p>
+                            <a href="/kontakt" class="btn btn-primary">Jetzt anfragen</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <Footer />
+</Layout>
+
+<style>
+    .service-hero {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 6rem 0;
+        text-align: center;
+    }
+    .icon {
+        font-size: 4rem;
+        margin-bottom: 2rem;
+    }
+    h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .lead {
+        font-size: 1.25rem;
+        max-width: 700px;
+        margin: 0 auto;
+        opacity: 0.8;
+    }
+    .service-content {
+        padding: 5rem 0;
+    }
+    .content-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 4rem;
+    }
+    h2 {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+    .main-text p {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+    .contact-box {
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 2rem;
+        position: sticky;
+        top: 120px;
+    }
+    .contact-box h3 {
+        margin-bottom: 1rem;
+    }
+    @media (max-width: 768px) {
+        .content-grid { grid-template-columns: 1fr; }
+        h1 { font-size: 2.5rem; }
+    }
+</style>

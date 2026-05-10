@@ -1,0 +1,43 @@
+---
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const { title, date } = Astro.props;
+---
+
+<Layout title={title}>
+    <Header />
+    <article class="container">
+        <header class="article-hdr">
+            <div class="date">{date}</div>
+            <h1>{title}</h1>
+        </header>
+        <div class="content">
+            <slot />
+        </div>
+    </article>
+    <Footer />
+</Layout>
+
+<style>
+    article {
+        padding: 8rem 1.5rem;
+        max-width: 800px;
+    }
+    .article-hdr {
+        margin-bottom: 4rem;
+    }
+    .date {
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    h1 {
+        font-size: 3.5rem;
+    }
+    .content {
+        font-size: 1.15rem;
+        line-height: 1.8;
+    }
+</style>

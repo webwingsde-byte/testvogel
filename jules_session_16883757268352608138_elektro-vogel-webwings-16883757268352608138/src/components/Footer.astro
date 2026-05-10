@@ -1,0 +1,96 @@
+---
+---
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="brand">
+                <div class="logo-text">ELEKTRO <span class="accent">VOGEL</span></div>
+                <p>Ihr zertifizierter Meisterbetrieb in Wiesbaden. Seit über 20 Jahren für Sie vor Ort.</p>
+            </div>
+            <div>
+                <h4>Leistungen</h4>
+                <ul>
+                    <li><a href="/leistungen/elektroinstallation">Elektroinstallation</a></li>
+                    <li><a href="/leistungen/smart-home">Smart Home</a></li>
+                    <li><a href="/leistungen/e-ladestationen">E-Ladestationen</a></li>
+                    <li><a href="/leistungen/photovoltaik">Photovoltaik</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Unternehmen</h4>
+                <ul>
+                    <li><a href="/referenzen">Referenzen</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                    <li><a href="/notdienst">Notdienst</a></li>
+                    <li><a href="/kontakt">Kontakt</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Kontakt</h4>
+                <p>Vogelstraße 12<br>65183 Wiesbaden</p>
+                <p>Tel: 0611 / 123 456 7<br>Mail: info@elektro-vogel.de</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Elektro Vogel GmbH. Handgeschrieben für maximale Performance.</p>
+            <ul>
+                <li><a href="/impressum">Impressum</a></li>
+                <li><a href="/datenschutz">Datenschutz</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+<style>
+    footer {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 4rem 0 2rem;
+        margin-top: auto;
+    }
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 4rem;
+        margin-bottom: 4rem;
+    }
+    h4 {
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    li {
+        margin-bottom: 0.8rem;
+    }
+    a {
+        color: #aaa;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+    a:hover {
+        color: var(--accent);
+    }
+    .footer-bottom {
+        border-top: 1px solid #333;
+        padding-top: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: #777;
+    }
+    .footer-bottom ul {
+        display: flex;
+        gap: 2rem;
+    }
+    @media (max-width: 768px) {
+        .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+</style>

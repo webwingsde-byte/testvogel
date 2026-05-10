@@ -1,0 +1,242 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+
+const stats = [
+    { label: "Lighthouse Score", val: "98" },
+    { label: "Schema.org komplett", val: "100%" },
+    { label: "Build-Zeit", val: "7d" },
+    { label: "First Paint", val: "<1,5s" }
+];
+
+const services = [
+    { title: "Elektroinstallation", slug: "elektroinstallation", icon: "⚡" },
+    { title: "Smart Home", slug: "smart-home", icon: "🏠" },
+    { title: "E-Ladestationen", slug: "e-ladestationen", icon: "🚗" },
+    { title: "Photovoltaik", slug: "photovoltaik", icon: "☀️" }
+];
+---
+
+<Layout title="Meisterbetrieb für Elektro & Technik">
+    <SEO type="Electrician" />
+    <Header />
+    
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="badge">Meisterbetrieb seit 2004</div>
+                    <h1>
+                        Digitale <span class="outline">Exzellenz</span> trifft auf <span class="accent">Handwerk</span>.
+                    </h1>
+                    <p>
+                        Wir sind die Elektro Vogel GmbH aus Wiesbaden. Wir bauen nicht nur Sicherungskästen, sondern zukunftssichere Gebäude-Infrastruktur.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="/kontakt" class="btn btn-primary">Termin vereinbaren →</a>
+                        <a href="/referenzen" class="btn">Projekte ansehen</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="spec-card">
+                        <div class="spec-header">Demo-Specs</div>
+                        <p>
+                            // Lighthouse <span class="accent">98</span><br>
+                            // Schema.org <span class="accent">5 Types</span><br>
+                            // Build in <span class="accent">7 Tagen</span><br>
+                            // <span class="accent">Live</span> testbar
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-band">
+            <div class="container">
+                <div class="stats-grid">
+                    {stats.map(s => (
+                        <div class="stat">
+                            <div class="stat-val">{s.val}</div>
+                            <div class="stat-lbl">{s.label}</div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section id="leistungen">
+            <div class="container">
+                <header class="section-hdr">
+                    <div class="section-num">§ 01 / Leistungen</div>
+                    <h2 class="section-ttl">Unser <span class="accent">Fokus</span>.</h2>
+                </header>
+                <div class="services-grid">
+                    {services.map(s => (
+                        <a href={`/leistungen/${s.slug}`} class="service-card">
+                            <div class="s-icon">{s.icon}</div>
+                            <h3>{s.title}</h3>
+                            <p>Moderne Lösungen für private und gewerbliche Kunden.</p>
+                            <span class="more">Mehr erfahren →</span>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-banner">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Bereit für die <span class="outline">Zukunft</span>?</h2>
+                    <p>Lassen Sie uns gemeinsam Ihr Projekt planen. Unverbindlich & Kompetent.</p>
+                    <a href="/kontakt" class="btn btn-primary">Jetzt Erstberatung sichern</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <Footer />
+</Layout>
+
+<style>
+    .hero {
+        padding: 8rem 0;
+        background: radial-gradient(circle at top right, #eee 0%, var(--paper) 50%);
+    }
+    .hero .container {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 4rem;
+        align-items: center;
+    }
+    .badge {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        background: #eee;
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+    h1 {
+        font-size: 4rem;
+        line-height: 1.1;
+        margin-bottom: 2rem;
+    }
+    .hero p {
+        font-size: 1.25rem;
+        color: var(--gray);
+        max-width: 600px;
+        margin-bottom: 3rem;
+    }
+    .hero-btns {
+        display: flex;
+        gap: 1.5rem;
+    }
+    .spec-card {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 2.5rem;
+        font-family: monospace;
+        border-radius: 4px;
+        box-shadow: 20px 20px 0 var(--accent);
+    }
+    .spec-header {
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        font-size: 1.2rem;
+        border-bottom: 1px solid #333;
+        padding-bottom: 0.5rem;
+    }
+    .stats-band {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 3rem 0;
+    }
+    .stats-grid {
+        display: flex;
+        justify-content: space-between;
+    }
+    .stat-val {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--accent);
+    }
+    .stat-lbl {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        opacity: 0.7;
+    }
+    .section-hdr {
+        margin-bottom: 4rem;
+    }
+    .section-num {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    .section-ttl {
+        font-size: 3rem;
+    }
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+    }
+    .service-card {
+        padding: 2rem;
+        background: #fff;
+        border: 1px solid var(--border);
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s;
+    }
+    .service-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-10px);
+    }
+    .s-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .service-card h3 {
+        margin-bottom: 1rem;
+    }
+    .service-card p {
+        font-size: 0.9rem;
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+    }
+    .more {
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: var(--accent);
+    }
+    .cta-banner {
+        background: var(--accent);
+        color: var(--paper);
+        text-align: center;
+        padding: 8rem 0;
+    }
+    .cta-banner h2 {
+        font-size: 4rem;
+        margin-bottom: 2rem;
+    }
+    .cta-banner .outline {
+        -webkit-text-stroke: 1.5px var(--paper);
+    }
+    .cta-banner p {
+        font-size: 1.5rem;
+        margin-bottom: 3rem;
+        opacity: 0.9;
+    }
+    @media (max-width: 1024px) {
+        .services-grid { grid-template-columns: 1fr 1fr; }
+        h1, .cta-banner h2 { font-size: 3rem; }
+        .hero .container { grid-template-columns: 1fr; }
+    }
+</style>

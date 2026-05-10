@@ -1,0 +1,41 @@
+---
+interface Props {
+    type?: "Electrician" | "Service" | "WebSite";
+    title?: string;
+    description?: string;
+}
+
+const { type = "WebSite", title, description } = Astro.props;
+
+const schema = type === "Electrician" ? {
+    "@context": "https://schema.org",
+    "@type": "Electrician",
+    "name": "Elektro Vogel GmbH",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Vogelstraße 12",
+        "addressLocality": "Wiesbaden",
+        "postalCode": "65183",
+        "addressCountry": "DE"
+    },
+    "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 50.0782,
+        "longitude": 8.2397
+    },
+    "url": "https://elektro-vogel.de",
+    "telephone": "+496111234567",
+    "openingHoursSpecification": [
+        {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:00",
+            "closes": "17:00"
+        }
+    ],
+    "image": "https://elektro-vogel.de/logo.png",
+    "priceRange": "$$"
+} : null;
+---
+
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

@@ -1,0 +1,72 @@
+---
+---
+<header>
+    <nav class="container">
+        <a href="/" class="logo">
+            <span class="logo-mark">⚡</span>
+            <span class="logo-text">ELEKTRO <span>VOGEL</span></span>
+        </a>
+        <ul>
+            <li><a href="/leistungen/elektroinstallation">Elektroinstallation</a></li>
+            <li><a href="/leistungen/smart-home">Smart Home</a></li>
+            <li><a href="/leistungen/e-ladestationen">E-Mobilität</a></li>
+            <li><a href="/leistungen/photovoltaik">PV-Anlagen</a></li>
+            <li><a href="/referenzen">Referenzen</a></li>
+            <li><a href="/kontakt" class="btn">Termin buchen</a></li>
+        </ul>
+    </nav>
+</header>
+
+<style>
+    header {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--border);
+        background: rgba(248, 248, 248, 0.8);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .logo {
+        text-decoration: none;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .logo-mark {
+        font-size: 1.5rem;
+    }
+    .logo-text {
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+    .logo-text span {
+        color: var(--accent);
+    }
+    ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+    }
+    ul a {
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+    ul a:hover {
+        color: var(--accent);
+    }
+    @media (max-width: 768px) {
+        ul { display: none; }
+    }
+</style>

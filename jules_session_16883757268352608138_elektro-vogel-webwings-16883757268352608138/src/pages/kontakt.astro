@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Kontakt & Terminbuchung">
+    <Header />
+    <main class="container">
+        <section class="contact-section">
+            <header class="section-hdr">
+                <div class="section-num">§ 04 / Kontakt</div>
+                <h2 class="section-ttl">Lass uns <span class="accent">sprechen</span>.</h2>
+            </header>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Kontaktdaten</h3>
+                    <p>Elektro Vogel GmbH<br>Vogelstraße 12<br>65183 Wiesbaden</p>
+                    <p><strong>Telefon:</strong> 0611 / 123 456 7</p>
+                    <p><strong>E-Mail:</strong> info@elektro-vogel.de</p>
+                </div>
+                <div class="booking-widget">
+                    <h3>Direkt Termin buchen</h3>
+                    <div class="cal-placeholder">
+                        <p>Hier wäre die <strong>Cal.com</strong> Integration.</p>
+                        <div class="mock-cal">
+                            [ Kalender-Widget ]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <Footer />
+</Layout>
+
+<style>
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 4rem;
+    }
+    .booking-widget {
+        background: #fff;
+        padding: 3rem;
+        border: 1px solid var(--border);
+    }
+    .mock-cal {
+        height: 400px;
+        background: #f9f9f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px dashed var(--border);
+        margin-top: 2rem;
+    }
+</style>
